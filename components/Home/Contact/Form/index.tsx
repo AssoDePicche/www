@@ -1,80 +1,67 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-
 import { useForm } from 'react-hook-form';
-
 import { styled } from 'styled-components';
 
 import Button from '@components/common/Button';
-
 import { Theme } from '@components/Layout/Theme';
-
 import { createToast } from '@components/Toast';
-
 import { useToast } from '@components/Toast/Context';
 
 import { type Either } from './Mailing/Either';
-
 import { sendEmail } from './Mailing';
 
-const Input = styled.input`
+const fieldStyles = `
   background-color: transparent;
-  border: 0.3rem solid ${Theme.colors.accent};
-  border-radius: 1rem;
+  border: 0.2rem solid ${Theme.colors.accent};
+  border-radius: 0.8rem;
   color: ${Theme.colors.font};
+  font-family: ${Theme.typography.family.primary};
   font-size: 1.6rem;
-  height: 4.8rem;
   padding: 1rem;
-  width: 32rem;
+  transition: border-color 150ms ease;
 
-  &:focus {
+  &:focus-visible {
+    border-color: ${Theme.colors.font};
     outline: none;
   }
+`;
 
-  @media(max-width: ${Theme.breakpoints.sm}) {
+const Input = styled.input`
+  ${fieldStyles}
+  height: 4.8rem;
+  width: 32rem;
+
+  @media (max-width: ${Theme.breakpoints.sm}) {
     height: 5.6rem;
     width: 100%;
   }
 `;
 
 const Select = styled.select`
-  background-color: transparent;
-  border: 0.3rem solid ${Theme.colors.accent};
-  border-radius: 1rem;
-  color: ${Theme.colors.font};
-  font-size: 1.6rem;
+  ${fieldStyles}
   height: 4.8rem;
-  padding: 1rem;
   width: 32rem;
 
-  &:focus {
-    outline: none;
+  option {
+    background-color: ${Theme.colors.background};
+    color: ${Theme.colors.font};
   }
 
-  @media(max-width: ${Theme.breakpoints.sm}) {
+  @media (max-width: ${Theme.breakpoints.sm}) {
     height: 5.6rem;
     width: 100%;
   }
 `;
 
 const Textarea = styled.textarea`
-  background-color: transparent;
-  border: 0.3rem solid ${Theme.colors.accent};
-  border-radius: 1rem;
-  color: ${Theme.colors.font};
-  font-family: ${Theme.typography.family.primary};
-  font-size: 1.6rem;
+  ${fieldStyles}
   height: 10.9rem;
-  padding: 1rem;
   min-width: 32rem;
   width: 100%;
 
-  &:focus {
-    outline: none;
-  }
-
-  @media(max-width: ${Theme.breakpoints.sm}) {
+  @media (max-width: ${Theme.breakpoints.sm}) {
     width: 100%;
   }
 `;
@@ -84,7 +71,7 @@ const Container = styled.div`
   gap: 1rem;
   margin-bottom: 2rem;
 
-  @media(max-width: ${Theme.breakpoints.sm}) {
+  @media (max-width: ${Theme.breakpoints.sm}) {
     flex-direction: column;
   }
 `;
@@ -104,49 +91,72 @@ interface ContactRequest {
 export const Form = () => {
   const [isPending, setIsPending] = useState<boolean>(false);
 
-  const { reset, register, handleSubmit } = useForm<ContactRequest>();
+  const { reset, register, handleSubmit } = useForm<ContactRequest>({
+    defaultValues: { body: '', from: '', subject: '' },
+  });
 
   const { addToast } = useToast();
 
-  const onSubmit = useCallback(async (data: ContactRequest) => {
-    setIsPending(true);
+  const onSubmit = useCallback(
+    async (data: ContactRequest) => {
+      setIsPending(true);
 
-    const either: Either<string, string> = await sendEmail(data.body, data.from, data.subject);
+      const either: Either<string, string> = await sendEmail(data.body, data.from, data.subject);
 
-    if (either.isLeft()) {
-      addToast(createToast('Não foi possível enviar o e-mail', 'error'));
-    } else {
-      addToast(createToast('E-mail enviado', 'info'));
+      if (either.isLeft()) {
+        addToast(createToast('Não foi possível enviar o e-mail', 'error'));
+      } else {
+        addToast(createToast('E-mail enviado', 'info'));
+        reset();
+      }
 
-      reset();
-    }
+      setIsPending(false);
+    },
+    [addToast, reset]
+  );
 
-    setIsPending(false);
-  }, []);
-
-  const subjects: string[] = [
-    'Pesquisa',
-    'Outros Assuntos',
-  ];
+  const subjects: string[] = ['Pesquisa', 'Outros Assuntos'];
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <Container>
         <InputContainer>
-          <Input disabled={isPending} placeholder='E-mail' type='from' {...register('from', { required: true })} />
+          <Input
+            aria-label="E-mail"
+            disabled={isPending}
+            placeholder="E-mail"
+            type="email"
+            {...register('from', { required: true })}
+          />
 
-          <Select disabled={isPending} {...register('subject', { required: true })}>
-            <option disabled>Escolha um assunto</option>
-            { subjects.map((subject: string, index: number) => (
-              <option key={index} value={subject}>{subject}</option>
+          <Select
+            aria-label="Assunto"
+            disabled={isPending}
+            {...register('subject', { required: true })}
+          >
+            <option value="" disabled>
+              Escolha um assunto
+            </option>
+            {subjects.map((subject: string, index: number) => (
+              <option key={index} value={subject}>
+                {subject}
+              </option>
             ))}
           </Select>
         </InputContainer>
 
-        <Textarea disabled={isPending} placeholder='Mensagem' {...register('body', { required: true })}></Textarea>
+        <Textarea
+          aria-label="Mensagem"
+          disabled={isPending}
+          placeholder="Mensagem"
+          {...register('body', { required: true })}
+        />
       </Container>
 
-      <Button disabled={isPending}>{isPending ? 'Enviando...' : 'Enviar'}</Button>
+      <Button disabled={isPending} type="submit">
+        {isPending ? 'Enviando...' : 'Enviar'}
+      </Button>
     </form>
   );
 };
+
