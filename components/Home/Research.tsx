@@ -6,7 +6,7 @@ import { Link, Paragraph, Title } from '@components/common/Typography';
 
 import Accordion from '@components/common/Accordion';
 
-import items from '../../../app/bibliography.json';
+import items from '../../app/bibliography.json';
 
 export interface Item {
   authors: string[];

@@ -1,8 +1,10 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+
 import { useForm } from 'react-hook-form';
-import { styled } from 'styled-components';
+
+import styled from 'styled-components';
 
 import Button from '@components/common/Button';
 import { Theme } from '@components/Layout/Theme';
@@ -11,7 +13,7 @@ import { useToast } from '@components/Toast/Context';
 
 import { type Either } from '@lib/either';
 
-import { sendEmail } from './Mailing';
+import { sendEmail } from '@lib/mailing';
 
 const fieldStyles = `
   background-color: transparent;

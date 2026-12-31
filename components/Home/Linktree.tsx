@@ -8,7 +8,7 @@ import { Theme } from '@components/Layout/Theme';
 
 import { Link, Paragraph, Title } from '@components/common/Typography';
 
-import items from '../../../app/linktree.json';
+import items from '../../app/linktree.json';
 
 const Container = styled.div`
   display: grid;

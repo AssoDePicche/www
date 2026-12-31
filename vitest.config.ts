@@ -6,27 +6,32 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 
 import { playwright } from '@vitest/browser-playwright';
 
-// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  test: {
-    projects: [
-      {
-        extends: true,
-        plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
+    test: {
+        projects: [
+            {
+                test: {
+                    name: 'unit',
+                    include: ['**/*.{test,spec}.{ts,tsx,js,jsx}'],
+                    environment: 'jsdom', // or 'node' if you aren't testing DOM/React components
+                    globals: true,
+                },
+            },
+            {
+                extends: true,
+                plugins: [
+                    storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
+                ],
+                test: {
+                    name: 'storybook',
+                    browser: {
+                        enabled: true,
+                        headless: true,
+                        provider: playwright({}),
+                        instances: [{ browser: 'chromium' }],
+                    },
+                },
+            },
         ],
-        test: {
-          name: 'storybook',
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright({}),
-            instances: [{ browser: 'chromium' }],
-          },
-        },
-      },
-    ],
-  },
+    },
 });

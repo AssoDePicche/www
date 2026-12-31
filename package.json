@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test": "vitest",
+    "test:ci": "vitest run",
+    "test:storybook": "vitest --project storybook",
+    "test:unit": "vitest --project unit"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -35,24 +39,25 @@
     "styled-components": "^6.3.12"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "latest",
     "@mdx-js/esbuild": "^3.1.1",
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/addon-vitest": "^11.1.2",
+    "@storybook/nextjs-vite": "^11.1.2",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.4",
-    "typescript": "^5",
-    "storybook": "^11.1.2",
-    "@storybook/nextjs-vite": "^11.1.2",
-    "@chromatic-com/storybook": "latest",
-    "@storybook/addon-vitest": "^11.1.2",
-    "@storybook/addon-a11y": "^11.1.2",
-    "@storybook/addon-docs": "^11.1.2",
-    "vite": "latest",
-    "eslint-plugin-storybook": "^11.1.2",
-    "vitest": "^4",
     "@vitest/browser-playwright": "^4",
     "@vitest/coverage-v8": "^4",
-    "playwright": "latest"
+    "eslint": "^9",
+    "eslint-config-next": "16.1.4",
+    "eslint-plugin-storybook": "^11.1.2",
+    "jsdom": "^31.3.0",
+    "playwright": "latest",
+    "storybook": "^11.1.2",
+    "typescript": "^5",
+    "vite": "latest",
+    "vitest": "^4"
   }
 }
