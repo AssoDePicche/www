@@ -5,7 +5,7 @@ import { Theme } from '@components/Layout/Theme';
 const Button = styled.button`
     align-items: center;
     background: none;
-    border-radius: 9999px;
+    border-radius: 0.8rem;
     border: 0.2rem solid ${Theme.colors.accent};
     color: ${Theme.colors.font};
     display: flex;

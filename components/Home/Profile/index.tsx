@@ -31,11 +31,7 @@ const Avatar = styled.img`
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
   object-fit: cover;
-  width: 16rem;
-
-  @media (min-width: ${Theme.breakpoints.sm}) {
-    width: 19.2rem;
-  }
+  width: 20rem;
 `;
 
 const Content = styled.div`
