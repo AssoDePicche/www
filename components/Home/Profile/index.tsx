@@ -1,48 +1,101 @@
+import Link from 'next/link';
+
 import { differenceInYears } from 'date-fns';
 
 import styled from 'styled-components';
 
-import { Paragraph, Title } from '@components/Typography';
+import CV from '@components/Home/CV';
 
 import { Theme } from '@components/Layout/Theme';
 
-const Name = styled.h1`
-  font-family: sans-serif;
-  font-size: 2.8rem;
-  font-weight: 700;
-`;
+import { Paragraph } from '@components/Typography';
 
-const Headline = styled.h3`
-  color: ${Theme.colors.accent};
-  font-size: 1.4rem;
-  font-weight: 600;
+const Container = styled.section`
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding: 1.6rem 0;
+
+  @media (min-width: ${Theme.breakpoints.sm}) {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 3.2rem;
+  }
 `;
 
 const Avatar = styled.img`
   aspect-ratio: 1;
-  border: none;
-  border-radius: 5%;
-  min-width: 120px;
-  max-width: 192px;
-`;
+  border: 1px solid ${Theme.colors.outline};
+  border-radius: 1.2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  object-fit: cover;
+  width: 16rem;
 
-const Container = styled.div`
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-
-  @media(min-width: ${Theme.breakpoints.sm}) {
-    flex-direction: row;
-    align-items: start;
+  @media (min-width: ${Theme.breakpoints.sm}) {
+    width: 19.2rem;
   }
 `;
 
-const ProfileContainer = styled.div`
-  @media(max-width: ${Theme.breakpoints.sm}) {
-    align-items: start;
-    flex-direction: row;
-    text-align: center;
+const Content = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+
+  @media (min-width: ${Theme.breakpoints.sm}) {
+    text-align: left;
+  }
+`;
+
+const Name = styled.h1`
+  color: ${Theme.colors.font};
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+`;
+
+const Headline = styled.p`
+  color: ${Theme.colors.accent};
+  font-size: 1.6rem;
+  font-weight: 600;
+`;
+
+const Actions = styled.div`
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-top: 0.8rem;
+
+  @media (min-width: ${Theme.breakpoints.sm}) {
+    justify-content: flex-start;
+  }
+`;
+
+const SecondaryLink = styled(Link)`
+  align-items: center;
+  border: 0.175rem solid ${Theme.colors.outline};
+  border-radius: 0.8rem;
+  color: ${Theme.colors.font};
+  display: inline-flex;
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding: 0.9rem 1.6rem;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    border-color: ${Theme.colors.accent};
+    color: ${Theme.colors.accent};
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${Theme.colors.font};
+    outline-offset: 2px;
   }
 `;
 
@@ -51,19 +104,28 @@ export const Profile = () => {
 
   return (
     <Container>
-      <ProfileContainer>
-        <Avatar src="https://avatars.githubusercontent.com/u/86676526?v=4" alt="Samuel do Prado Rodrigues"/>
-          
-        <Name>Samuel, {years}</Name>
+      <Avatar alt="Samuel do Prado Rodrigues" src="https://avatars.githubusercontent.com/u/86676526?v=4" />
 
-        <Headline>P&D @ Nanocomm S.A.</Headline> 
-      </ProfileContainer>
+      <Content>
+        <div>
+          <Name>Samuel, {years}</Name>
+          <Headline>P&D @ Nanocomm S.A</Headline>
+        </div>
 
-      <div>
-        <Title>Sobre.</Title>
+        <Paragraph>
+          Atuo como membro do Laboratório de Computação Aplicada (LABCOM3) do
+          Instituto Federal de Educação, Ciência e Tecnologia de São Paulo
+          (campus Guarulhos), onde me concentro no estudo de aplicações de
+          modelos de inteligência artificial e teoria dos jogos para otimização
+          de algoritmos RMCSA em redes ópticas elásticas.
+        </Paragraph>
 
-        <Paragraph>Atuo como membro do Laboratório de Computação Aplicada (LABCOM3) do Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (campus Guarulhos) onde me concentro no estudo de aplicações de modelos de inteligência artificial e teoria dos jogos para otimização de algoritmos RMCSA em redes ópticas elásticas.</Paragraph>
-      </div>
+        <Actions>
+          <CV />
+          <SecondaryLink href="/blog">Ver Blog</SecondaryLink>
+        </Actions>
+      </Content>
     </Container>
   );
 };
+
