@@ -1,6 +1,6 @@
 import emailjs from '@emailjs/browser';
 
-import { type Either, left, right } from './Either';
+import { type Either, left, right } from '@lib/either';
 
 const SERVICE_ID: string = 'service_s90agve';
 

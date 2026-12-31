@@ -1,4 +1,4 @@
-import { Paragraph, Title } from '@components/Typography';
+import { Paragraph, Title } from '@components/common/Typography';
 
 import { Form } from './Form';
 

@@ -1,6 +1,6 @@
 import Card from '@components/Blog/Post';
 
-import { Paragraph, Title } from '@components/Typography';
+import { Paragraph, Title } from '@components/common/Typography';
 
 import { fetchPosts, type Post } from '@lib/blog';
 

@@ -6,7 +6,7 @@ import Button from '@components/common/Button';
 
 import { Theme } from '@components/Layout/Theme';
 
-import { Link, Paragraph, Title } from '@components/Typography';
+import { Link, Paragraph, Title } from '@components/common/Typography';
 
 import items from '../../../app/linktree.json';
 

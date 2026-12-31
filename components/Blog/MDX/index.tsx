@@ -4,7 +4,7 @@ import CodeBlock from './CodeBlock';
 
 import Image from './Image';
 
-import { ListItem, Paragraph, Subtitle, Title } from '../../Typography';
+import { ListItem, Paragraph, Subtitle, Title } from '@components/common/Typography';
 
 export const useMDXComponents = (): MDXComponents => {
   return {

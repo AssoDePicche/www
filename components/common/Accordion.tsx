@@ -27,7 +27,7 @@ interface Properties extends PropsWithChildren {
   title: string;
 }
 
-export const Accordion = ({ children, title }: Properties) => {
+export default function Accordion({ children, title }: Properties) {
   const [isActive, setIsActive] = useState<boolean>(false);
 
   const toggleState = () => setIsActive(!isActive);
@@ -43,4 +43,4 @@ export const Accordion = ({ children, title }: Properties) => {
       { isActive && children }
     </Container>
   );
-};
+}

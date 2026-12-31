@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -39,6 +41,18 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "storybook": "^11.1.2",
+    "@storybook/nextjs-vite": "^11.1.2",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-vitest": "^11.1.2",
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "vite": "latest",
+    "eslint-plugin-storybook": "^11.1.2",
+    "vitest": "^4",
+    "@vitest/browser-playwright": "^4",
+    "@vitest/coverage-v8": "^4",
+    "playwright": "latest"
   }
 }

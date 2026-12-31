@@ -1,6 +1,6 @@
 import { PropsWithChildren } from 'react';
 
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
 export const ListItem = styled.li`
   font-size: 2rem;

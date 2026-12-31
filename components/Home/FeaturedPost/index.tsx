@@ -90,16 +90,6 @@ const Abstract = styled.p`
   opacity: 0.88;
 `;
 
-const ReadMore = styled.span`
-  align-items: center;
-  color: ${Theme.colors.accent};
-  display: inline-flex;
-  font-size: 1.4rem;
-  font-weight: 600;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
-`;
-
 export const FeaturedPost = ({
   abstract,
   background,

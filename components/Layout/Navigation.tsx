@@ -12,7 +12,7 @@ import styled from 'styled-components';
 
 import { Theme } from '@components/Layout/Theme';
 
-import { Link } from '@components/Typography';
+import { Link } from '@components/common/Typography';
 
 function useSidebar() {
     const [isOpen, setIsOpen] = useState<boolean>(false);

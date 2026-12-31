@@ -2,9 +2,9 @@ import styled from 'styled-components';
 
 import { Theme } from '@components/Layout/Theme';
 
-import { Link, Paragraph, Title } from '@components/Typography';
+import { Link, Paragraph, Title } from '@components/common/Typography';
 
-import { Accordion } from './Accordion';
+import Accordion from '@components/common/Accordion';
 
 import items from '../../../app/bibliography.json';
 

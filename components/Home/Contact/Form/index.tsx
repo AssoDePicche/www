@@ -9,7 +9,8 @@ import { Theme } from '@components/Layout/Theme';
 import { createToast } from '@components/Toast';
 import { useToast } from '@components/Toast/Context';
 
-import { type Either } from './Mailing/Either';
+import { type Either } from '@lib/either';
+
 import { sendEmail } from './Mailing';
 
 const fieldStyles = `

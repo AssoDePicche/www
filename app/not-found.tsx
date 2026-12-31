@@ -1,6 +1,6 @@
 import { styled } from 'styled-components';
 
-import { Link, Paragraph, Title } from '@components/Typography';
+import { Link, Paragraph, Title } from '@components/common/Typography';
 
 const Container = styled.div`
     align-items: center;

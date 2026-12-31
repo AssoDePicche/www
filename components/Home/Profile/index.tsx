@@ -8,7 +8,7 @@ import CV from '@components/Home/CV';
 
 import { Theme } from '@components/Layout/Theme';
 
-import { Paragraph } from '@components/Typography';
+import { Paragraph } from '@components/common/Typography';
 
 const Container = styled.section`
   align-items: center;
@@ -128,4 +128,3 @@ export const Profile = () => {
     </Container>
   );
 };
-

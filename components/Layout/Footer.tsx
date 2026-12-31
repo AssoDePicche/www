@@ -4,7 +4,7 @@ import styled from 'styled-components';
 
 import { Theme } from '@components/Layout/Theme';
 
-import { Link } from '@components/Typography';
+import { Link } from '@components/common/Typography';
 
 const FooterContainer = styled.span`
   align-items: center;
