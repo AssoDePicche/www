@@ -43,14 +43,6 @@ export const Theme = {
             secondary: '',
         },
     },
-    fonts: {
-        primary: 'Geist',
-    },
-    fontSize: {
-        small: '14px',
-        base: '16px',
-        large: '20px',
-    },
     palette: {
         rusticCharm: RusticCharm,
     },
@@ -97,7 +89,7 @@ body {
     color: ${Theme.colors.font};
     display: flex;
     flex-direction: column;
-    font-family: ${Theme.fonts.primary};
+    font-family: ${Theme.typography.family.primary};
     font-optical-sizing: auto;
     min-height: 100%;
     justify-content: center;

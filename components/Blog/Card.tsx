@@ -24,13 +24,13 @@ const Cover = styled.img`
 `;
 
 const Description = styled.p`
-    font-size: ${Theme.fontSize.base};
+    font-size: ${Theme.typography.size.base};
     text-align: center;
     text-transform: capitalize;
 `;
 
 const Title = styled.h3`
-    font-size: ${Theme.fontSize.large};
+    font-size: ${Theme.typography.size.large};
     text-align: center;
     text-transform: capitalize;
 `;
