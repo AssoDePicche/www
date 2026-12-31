@@ -80,6 +80,7 @@ html {
     background-color: ${Theme.colors.background};
     font-size: 62.5%;
     height: 100%;
+    scroll-behavior: smooth;
     width: 100%;
 }
 

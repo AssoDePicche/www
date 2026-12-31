@@ -20,8 +20,9 @@ export const Paragraph = styled.p`
 `;
 
 export const Subtitle = styled.h2`
-    font-size: 2.8rem;
-    line-height: 1.5;
+  font-size: 2.8rem;
+  line-height: 1.5;
+  scroll-margin-top: 2.4rem;
 `;
 
 export const Title = styled.h1`

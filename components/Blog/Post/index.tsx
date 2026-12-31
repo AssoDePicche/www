@@ -1,7 +1,5 @@
 import NextLink from 'next/link';
 
-import { MdOutlineArrowOutward as ArrowIcon } from 'react-icons/md';
-
 import { styled } from 'styled-components';
 
 import { type Post } from '@lib/blog';
@@ -24,7 +22,7 @@ const PostAbstract = styled.p`
   color: ${Theme.colors.font};
   font-size: 1.6rem;
   line-height: 1.5;
-  text-align: justify;
+  text-align: left;
 `;
 const PostDate = styled.span`
   color: ${Theme.colors.accent};
@@ -36,11 +34,11 @@ const Draft = styled.div`
   border-color: ${Theme.colors.accent};
   border-radius: 9999px;
   border-style: solid;
-  border-width: .25rem;
+  border-width: .2rem;
   color: ${Theme.colors.accent};
   font-size: 1.2rem;
   font-weight: bold;
-  padding: .75rem;
+  padding: .35rem .9rem;
   width: fit-content;
 `;
 
@@ -70,7 +68,7 @@ const CardContainer = styled.div`
   }
 `;
 
-export const Card = ({ post }: { post: Post }) => {
+export default function Post({ post }: { post: Post }) {
   const { abstract, background, title, isPublished, lastModifiedDate, path, tags } = post;
 
   const URL: string = '/blog/' + path;
@@ -81,11 +79,11 @@ export const Card = ({ post }: { post: Post }) => {
       <Image alt={title} src={background} />
       </NextLink>
       <Container>
-        <div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem'}}>
         <NextLink href={URL}>
-      <PostTitle>{title}<ArrowIcon /></PostTitle>
-      </NextLink>
+      <PostTitle>{title}</PostTitle>
       <PostDate>{formatLocalDate(lastModifiedDate)}</PostDate>
+      </NextLink>
       <PostAbstract>{abstract}</PostAbstract>
       <TagsContainer>
         { tags.map((tag: string, index: number) => ( <Tag key={index}>#{tag}</Tag> ))}

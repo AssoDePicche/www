@@ -10,13 +10,11 @@ import remarkSmartypants from '@silvenon/remark-smartypants';
 import remarkTableofContents from 'remark-toc';
 import remarkUnwrapImages from 'remark-unwrap-images';
 import Card from '@components/Blog/Card';
-// Import your existing components hook
 import { useMDXComponents } from '@components/Blog/MDX';
 
 export const fetchMd = async (filePath: string) => {
     const fileContents = fs.readFileSync(filePath, 'utf-8');
 
-    // Grab your styled components setup
     const mdxComponents = useMDXComponents();
 
     const { content, frontmatter } = await compileMDX({
@@ -27,10 +25,10 @@ export const fetchMd = async (filePath: string) => {
                 format: 'mdx',
                 remarkPlugins: [
                     remarkGfm,
-                    remarkHeadings,
                     remarkSlug,
+                    remarkHeadings,
                     remarkSmartypants,
-                    [remarkTableofContents, { tight: true }],
+                    [remarkTableofContents, { heading: 'sumário|table of contents', maxDepth: 2, tight: true }],
                     remarkUnwrapImages,
                 ],
                 rehypePlugins: [
@@ -40,7 +38,6 @@ export const fetchMd = async (filePath: string) => {
                 ],
             },
         },
-        // Combine your existing design elements with your custom Card component
         components: {
             ...mdxComponents,
             Card,
@@ -49,3 +46,4 @@ export const fetchMd = async (filePath: string) => {
 
     return { content, frontmatter };
 };
+
