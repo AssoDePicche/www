@@ -36,7 +36,8 @@ const LinkContainer = styled.span`
 `;
 
 const FooterWrapper = styled.footer`
-  margin-top: 2rem;
+  margin-top: 4rem;
+  padding: 1.6rem 0;
   width: 100%; 
 `;
 

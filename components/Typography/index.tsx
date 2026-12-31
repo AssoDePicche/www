@@ -34,16 +34,16 @@ export const Title = styled.h1`
 const Wrapper = styled.a`
     color: inherit;
     font-weight: bold;
-    text-decorat: none;
+    text-decoration: none;
 `;
 
 export function Link({ children, href }: PropsWithChildren<{ href: string }>) {
-    const prefix = process.env.NODE_ENV === 'production' ? '/www' : '';
+    const prefix: '/www' | '' = process.env.NODE_ENV === 'production' ? '/www' : '';
 
-    const URL = prefix + href;
+    const URL: string = prefix + href;
 
     if (href.startsWith('http')) {
-        return <Wrapper href={URL} rel="noopener noreferrer" target="_blank">{children}</Wrapper>;
+        return <Wrapper href={href} rel="noopener noreferrer" target="_blank">{children}</Wrapper>;
     }
 
     return <Wrapper href={URL}>{children}</Wrapper>;

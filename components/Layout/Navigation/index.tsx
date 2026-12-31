@@ -48,7 +48,9 @@ export default function Sidebar() {
                 {isOpen ? <Close /> : <Open />}
             </Trigger>
 
-            <Logo>WWW.</Logo>
+            <Link href="/">
+                <Logo>WWW.</Logo>
+            </Link>
 
             <List $isOpen={isOpen}>
                 {items.map(([href, name]: [string, string], key: number) => (
@@ -130,7 +132,7 @@ const List = styled.ul<{ $isOpen: boolean }>`
 `;
 
 const StyledItem = styled.li<{ $isActive: boolean }>`
-    color: ${(props) => props.$isActive ? Theme.colors.text : Theme.colors.accent};
+    color: ${(props) => props.$isActive ? Theme.colors.font : Theme.colors.accent};
     font-size: 20px;
     font-weight: ${(props) => props.$isActive ? 'bold' : 'normal'};
     line-height: 1.5;
