@@ -8,13 +8,41 @@ const TEMPLATE_ID: string = 'template_7dfi4rl';
 
 const PUBLIC_KEY: string = 'Jir8Bfu410gUo_zvx';
 
+interface EmailConfig {
+    serviceId: string;
+    templateId: string;
+    publicKey: string;
+}
+
+const getEmailConfig = (): Either<string, EmailConfig> => {
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+        return left('Configuração do EmailJS ausente');
+    }
+
+    return right({ serviceId, templateId, publicKey });
+};
+
 export const sendEmail = async (body: string, from: string, subject: string): Promise<Either<string, string>> => {
+    const config = getEmailConfig();
+
+    if (config.isLeft()) {
+        return left(config.value);
+    }
+
+    const { serviceId, templateId, publicKey } = config.value;
+
     const options = {
         limitRate: {
             id: 'app',
             throttle: 60000,
         },
-        publicKey: PUBLIC_KEY,
+        publicKey: publicKey,
     };
 
     const templateParams = {
@@ -24,7 +52,7 @@ export const sendEmail = async (body: string, from: string, subject: string): Pr
         title: subject,
     };
 
-    return await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, options).then(
+    return await emailjs.send(serviceId, templateId, templateParams, options).then(
         (response) => {
             return right(response.text);
         },
