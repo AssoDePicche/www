@@ -20,11 +20,11 @@ export interface Item {
 const Publication = ({ item }: { item: Item }) => {
   const { authors, href, page, publisher, title, year } = item;
 
-  const pageSuffix: string = page ? ', ' + page : '';
+  const pageSuffix: string = page ? `, p. ${page}` : '';
 
   return (
     <span>
-      {`${authors.join('; ').slice(0, -4)}. (${year}). ${title}. ${publisher} ${pageSuffix}. Disponível em: `}
+      {`${authors.join('; ').slice(0, -4)}. (${year}). ${title}. ${publisher}${pageSuffix}. Disponível em: `}
       <Link href={href}>Link</Link>
     </span>
   );
@@ -56,7 +56,7 @@ export const Research = () => {
 
       <Paragraph>Clique em "Exibir Produção Científica" para visualizar algumas publicações selecionadas.</Paragraph>
 
-      <Accordion title={'Produção Científica'}>
+      <Accordion title={`Produção Científica (${items.length})`}>
         <ListWrapper>
       { items.map((item: Item, index: number) => (
         <PublicationWrapper key={index}>

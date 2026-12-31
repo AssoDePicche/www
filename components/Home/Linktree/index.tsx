@@ -4,16 +4,24 @@ import { MdOutlineArrowOutward as ArrowIcon } from "react-icons/md";
 
 import Button from '@components/common/Button';
 
+import { Theme } from '@components/Layout/Theme';
+
 import { Link, Paragraph, Title } from '@components/Typography';
 
 import items from '../../../app/linktree.json';
 
 const Container = styled.div`
-  display: flex;
+  display: grid;
   font-weight: 500;
-  flex-wrap: wrap;
   gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
   justify-content: center;
+
+  @media(max-width: ${Theme.breakpoints.sm}) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 `;
 
 interface Item {
