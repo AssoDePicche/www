@@ -4,18 +4,16 @@ import matter from 'gray-matter';
 
 import path from 'path';
 
-import { type Post } from '../types/post';
+import type Post from './post';
 
-export { type Post };
-
-export const POSTS_DIR = path.join(process.cwd(), 'blog');
+export const POSTS_DIR: string = path.join(process.cwd(), 'blog');
 
 export const fetchPost = (slug: string): Post => {
-    const filepath = path.join(POSTS_DIR, slug);
+    const filepath: string = path.join(POSTS_DIR, slug);
 
-    const fileContents = fs.readFileSync(filepath, 'utf-8');
+    const fileContents: string = fs.readFileSync(filepath, 'utf-8');
 
-    const metadata = fs.statSync(filepath);
+    const metadata: fs.Stats = fs.statSync(filepath);
 
     const { data, content } = matter(fileContents);
 
@@ -32,15 +30,35 @@ export const fetchPostsSlugs = (): string[] => {
         return [];
     }
 
-    return fs.readdirSync(POSTS_DIR).filter((file: string) => file.endsWith('.mdx'));
+    const filterByExtension = (filename: string) => filename.endsWith('.mdx');
+
+    return fs.readdirSync(POSTS_DIR).filter(filterByExtension);
 }
 
-export const fetchPosts = () => {
+export const fetchPosts = (): Post[] => {
     const slugs: string[] = fetchPostsSlugs();
 
     const mapSlugsIntoPosts = (slug: string): Post => fetchPost(slug);
 
     const sortPostsByLastModifiedDate = (aPost: Post, anotherPost: Post): number => anotherPost.lastModifiedDate.getTime() - aPost.lastModifiedDate.getTime();
 
-    return slugs.map(mapSlugsIntoPosts).sort(sortPostsByLastModifiedDate);
+    const filterByPublishStatus = (post: Post) => post.isPublished;
+
+    return slugs.map(mapSlugsIntoPosts).filter(filterByPublishStatus).sort(sortPostsByLastModifiedDate);
+};
+
+export const fetchFeaturedPost = (): Post | null => {
+    if (!fs.existsSync(POSTS_DIR)) {
+        return null;
+    }
+
+    const filterByExtension = (filename: string) => filename.endsWith('.mdx');
+
+    const slug: string = fs.readdirSync(POSTS_DIR).filter(filterByExtension)[0];
+
+    if (!slug) {
+        return null;
+    }
+
+    return fetchPost(slug);
 };

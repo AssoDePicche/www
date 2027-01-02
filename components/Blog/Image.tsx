@@ -8,27 +8,6 @@ import styled from 'styled-components';
 
 import { Theme } from '@components/Layout/Theme';
 
-const Container = styled.div`
-  display: block;
-  min-height: 128px;
-  min-width: 280px;
-  position: relative;
-
-  @media(max-width: ${Theme.breakpoints.sm}) {
-    min-width: 100%;
-  }
-`;
-
-const Skeleton = styled.div`
-  background-color: ${Theme.colors.accent};
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-`;
-
 interface Properties {
   alt: string;
   src: string;
@@ -61,3 +40,25 @@ export default function Image({ alt, src }: Properties) {
     </Container>
   );
 }
+
+const Container = styled.div`
+  display: block;
+  min-height: 128px;
+  min-width: 280px;
+  position: relative;
+
+  @media(max-width: ${Theme.breakpoints.sm}) {
+    min-width: 100%;
+  }
+`;
+
+const Skeleton = styled.div`
+  background-color: ${Theme.colors.accent};
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+`;
+

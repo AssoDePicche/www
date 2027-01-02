@@ -9,7 +9,6 @@ import remarkSlug from 'remark-slug';
 import remarkSmartypants from '@silvenon/remark-smartypants';
 import remarkTableofContents from 'remark-toc';
 import remarkUnwrapImages from 'remark-unwrap-images';
-import Card from '@components/Blog/Card';
 import { useMDXComponents } from '@components/Blog/MDX';
 
 export const fetchMd = async (filePath: string) => {
@@ -40,7 +39,6 @@ export const fetchMd = async (filePath: string) => {
         },
         components: {
             ...mdxComponents,
-            Card,
         },
     });
 

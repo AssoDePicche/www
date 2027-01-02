@@ -8,6 +8,30 @@ import Accordion from '@components/common/Accordion';
 
 import items from '../../app/bibliography.json';
 
+export default function Research() {
+  return (
+    <div>
+      <Title>Pesquisa.</Title>
+
+      <Paragraph>Sob auxílio de programas de fomento à pesquisa (CNPq/IFSP) desenvolvo um conjunto de ferramentas open-source para simulação e análise de algoritmos RMCSA em redes ópticas elásticas (disponível no GitHub) a fim de encontrar meios eficientes de gerenciar recursos espectrais. Minhas linhas de pesquisa incluem aprendizado de máquina, telecomunicações e modelos de simulação.</Paragraph>
+
+      <Paragraph>Clique em "Exibir Produção Científica" para visualizar algumas publicações selecionadas.</Paragraph>
+
+      <Accordion title={`Produção Científica (${items.length})`}>
+        <ListWrapper>
+      { items.map((item: Item, index: number) => (
+        <PublicationWrapper key={index}>
+          <Publication item={item} />
+        </PublicationWrapper>
+      ))}
+      </ListWrapper>
+
+      </Accordion>
+    </div>
+  );
+};
+
+
 export interface Item {
   authors: string[];
   href: string;
@@ -45,27 +69,3 @@ const ListWrapper = styled.ol`
   gap: 1rem;
   list-style: none;
 `;
-
-
-export const Research = () => {
-  return (
-    <div>
-      <Title>Pesquisa.</Title>
-
-      <Paragraph>Sob auxílio de programas de fomento à pesquisa (CNPq/IFSP) desenvolvo um conjunto de ferramentas open-source para simulação e análise de algoritmos RMCSA em redes ópticas elásticas (disponível no GitHub) a fim de encontrar meios eficientes de gerenciar recursos espectrais. Minhas linhas de pesquisa incluem aprendizado de máquina, telecomunicações e modelos de simulação.</Paragraph>
-
-      <Paragraph>Clique em "Exibir Produção Científica" para visualizar algumas publicações selecionadas.</Paragraph>
-
-      <Accordion title={`Produção Científica (${items.length})`}>
-        <ListWrapper>
-      { items.map((item: Item, index: number) => (
-        <PublicationWrapper key={index}>
-          <Publication item={item} />
-        </PublicationWrapper>
-      ))}
-      </ListWrapper>
-
-      </Accordion>
-    </div>
-  );
-};

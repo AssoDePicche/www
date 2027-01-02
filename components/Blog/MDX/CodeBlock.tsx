@@ -8,6 +8,27 @@ import styled from 'styled-components';
 
 import { Theme } from '@components/Layout/Theme';
 
+export default function CodeBlock({ children }: PropsWithChildren) {
+  const preRef = useRef<HTMLPreElement>(null);
+
+  const copy = () => {
+    const content = preRef?.current?.textContent ?? '';
+
+    navigator.clipboard.writeText(content);
+  };
+
+  return (
+    <Container>
+      <Pre ref={preRef}>
+        <code>{children}</code>
+      </Pre>
+      <Button onClick={copy}>
+        <Icon color={Theme.colors.accent} size={20} />
+      </Button>
+    </Container>
+  );
+}
+
 const Container = styled.div`
   position: relative;
 `;
@@ -40,23 +61,3 @@ const Button = styled.button`
   }
 `;
 
-export default function CodeBlock({ children }: PropsWithChildren) {
-  const preRef = useRef<HTMLPreElement>(null);
-
-  const copy = () => {
-    const content = preRef?.current?.textContent ?? '';
-
-    navigator.clipboard.writeText(content);
-  };
-
-  return (
-    <Container>
-      <Pre ref={preRef}>
-        <code>{children}</code>
-      </Pre>
-      <Button onClick={copy}>
-        <Icon color={Theme.colors.accent} size={20} />
-      </Button>
-    </Container>
-  );
-}

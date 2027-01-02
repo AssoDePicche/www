@@ -10,6 +10,36 @@ import { Theme } from '@components/Layout/Theme';
 
 import { Paragraph } from '@components/common/Typography';
 
+export default function Profile() {
+  const years = differenceInYears(new Date(), new Date(2004, 6, 27));
+
+  return (
+    <Container>
+      <Avatar alt="Samuel do Prado Rodrigues" src="https://avatars.githubusercontent.com/u/86676526?v=4" />
+
+      <Content>
+        <div>
+          <Name>Samuel, {years}</Name>
+          <Headline>P&D @ Nanocomm S.A</Headline>
+        </div>
+
+        <Paragraph>
+          Atuo como membro do Laboratório de Computação Aplicada (LABCOM3) do
+          Instituto Federal de Educação, Ciência e Tecnologia de São Paulo
+          (campus Guarulhos), onde me concentro no estudo de aplicações de
+          modelos de inteligência artificial e teoria dos jogos para otimização
+          de algoritmos RMCSA em redes ópticas elásticas.
+        </Paragraph>
+
+        <Actions>
+          <CV />
+          <SecondaryLink href="/blog">Ver Blog</SecondaryLink>
+        </Actions>
+      </Content>
+    </Container>
+  );
+}
+
 const Container = styled.section`
   align-items: center;
   display: flex;
@@ -94,33 +124,3 @@ const SecondaryLink = styled(Link)`
     outline-offset: 2px;
   }
 `;
-
-export const Profile = () => {
-  const years = differenceInYears(new Date(), new Date(2004, 6, 27));
-
-  return (
-    <Container>
-      <Avatar alt="Samuel do Prado Rodrigues" src="https://avatars.githubusercontent.com/u/86676526?v=4" />
-
-      <Content>
-        <div>
-          <Name>Samuel, {years}</Name>
-          <Headline>P&D @ Nanocomm S.A</Headline>
-        </div>
-
-        <Paragraph>
-          Atuo como membro do Laboratório de Computação Aplicada (LABCOM3) do
-          Instituto Federal de Educação, Ciência e Tecnologia de São Paulo
-          (campus Guarulhos), onde me concentro no estudo de aplicações de
-          modelos de inteligência artificial e teoria dos jogos para otimização
-          de algoritmos RMCSA em redes ópticas elásticas.
-        </Paragraph>
-
-        <Actions>
-          <CV />
-          <SecondaryLink href="/blog">Ver Blog</SecondaryLink>
-        </Actions>
-      </Content>
-    </Container>
-  );
-};

@@ -1,10 +1,10 @@
 import { PropsWithChildren } from 'react';
 
-import { styled } from 'styled-components';
+import styled from 'styled-components';
 
-import { Footer } from './Footer';
+import Footer from './Footer';
 
-import { Providers } from './Providers';
+import Providers from './Providers';
 
 import { GlobalStyles, Theme } from './Theme';
 

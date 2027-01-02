@@ -26,14 +26,6 @@ function useSidebar() {
     };
 }
 
-function Item({ href, isActive, name }: { href: string, isActive: boolean, name: string }) {
-    return (
-        <StyledItem $isActive={isActive}>
-            <Link href={href}>{name}</Link>
-        </StyledItem>
-    );
-}
-
 export default function Sidebar() {
     const { isOpen, pathname, toggle } = useSidebar();
 
@@ -60,6 +52,15 @@ export default function Sidebar() {
         </Container>
     );
 }
+
+function Item({ href, isActive, name }: { href: string, isActive: boolean, name: string }) {
+    return (
+        <StyledItem $isActive={isActive}>
+            <Link href={href}>{name}</Link>
+        </StyledItem>
+    );
+}
+
 
 const Container = styled.div`
     align-items: center;

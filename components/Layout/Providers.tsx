@@ -8,26 +8,26 @@ import StyledComponentsRegistry from '@lib/registry';
 
 import { ToastProvider } from '@components/Toast/Context';
 
-const Theme = ({ children }: PropsWithChildren) => {
-  return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      disableTransitionOnChange
-      enableSystem
-    >
-      <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
-    </ThemeProvider>
-  );
-};
+function Theme({ children }: PropsWithChildren) {
+    return (
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            disableTransitionOnChange
+            enableSystem
+        >
+            <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+        </ThemeProvider>
+    );
+}
 
-export const Providers = ({ children }: PropsWithChildren) => {
-  const components = [
-    Theme,
-    ToastProvider,
-  ];
+export default function Providers({ children }: PropsWithChildren) {
+    const components = [
+        Theme,
+        ToastProvider,
+    ];
 
-  return components.reduceRight((previousChildren, Component) => {
-    return <Component>{previousChildren}</Component>;
-  }, children);
-};
+    return components.reduceRight((previousChildren, Component) => {
+        return <Component>{previousChildren}</Component>;
+    }, children);
+}

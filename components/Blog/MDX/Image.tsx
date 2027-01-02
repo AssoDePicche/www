@@ -14,28 +14,6 @@ interface Properties {
   width?: string;
 }
 
-const Container = styled.div<{ $aspectRatio?: number }>`
-  aspect-ratio: ${props => props.$aspectRatio || '16 / 9'};
-  overflow: hidden; 
-  position: relative;
-  width: 100%;
-`;
-
-const Animation = keyframes`
-  from {
-    transform: scale(1.1);
-  }
-  to {
-    transform: scale(1);
-  }
-`;
-
-const Zoom = styled.div`
-  animation: ${Animation} 0.3s ease-out;
-  height: 100%;
-  width: 100%;
-`;
-
 export default function Image({ alt, blurDataURL, height, src, width }: Properties) {
   const [_, setLoaded] = useState(false);
 
@@ -65,3 +43,26 @@ export default function Image({ alt, blurDataURL, height, src, width }: Properti
     </Container>
   );
 }
+
+const Container = styled.div<{ $aspectRatio?: number }>`
+  aspect-ratio: ${props => props.$aspectRatio || '16 / 9'};
+  overflow: hidden; 
+  position: relative;
+  width: 100%;
+`;
+
+const Animation = keyframes`
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+`;
+
+const Zoom = styled.div`
+  animation: ${Animation} 0.3s ease-out;
+  height: 100%;
+  width: 100%;
+`;
+

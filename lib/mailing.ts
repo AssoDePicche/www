@@ -2,12 +2,6 @@ import emailjs from '@emailjs/browser';
 
 import { type Either, left, right } from '@lib/either';
 
-const SERVICE_ID: string = 'service_s90agve';
-
-const TEMPLATE_ID: string = 'template_7dfi4rl';
-
-const PUBLIC_KEY: string = 'Jir8Bfu410gUo_zvx';
-
 interface EmailConfig {
     serviceId: string;
     templateId: string;

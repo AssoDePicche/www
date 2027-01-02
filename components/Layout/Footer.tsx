@@ -6,6 +6,24 @@ import { Theme } from '@components/Layout/Theme';
 
 import { Link } from '@components/common/Typography';
 
+export default function Footer() {
+  const year: string = new Date().getFullYear().toString();
+
+  return (
+    <FooterWrapper>
+      <FooterContainer>
+        <TimeContainer dateTime={year}>&copy; {year}</TimeContainer>
+        <Link href="https://github.com/AssoDePicche">
+          <LinkContainer>
+            <GithubIcon />
+            <span>AssoDePicche</span>
+          </LinkContainer>
+        </Link>
+      </FooterContainer>
+    </FooterWrapper>
+  );
+}
+
 const FooterContainer = styled.span`
   align-items: center;
   display: flex;
@@ -41,20 +59,3 @@ const FooterWrapper = styled.footer`
   width: 100%; 
 `;
 
-export const Footer = () => {
-  const year: string = new Date().getFullYear().toString();
-
-  return (
-    <FooterWrapper>
-      <FooterContainer>
-        <TimeContainer dateTime={year}>&copy; {year}</TimeContainer>
-        <Link href="https://github.com/AssoDePicche">
-          <LinkContainer>
-            <GithubIcon />
-            <span>AssoDePicche</span>
-          </LinkContainer>
-        </Link>
-      </FooterContainer>
-    </FooterWrapper>
-  );
-};
