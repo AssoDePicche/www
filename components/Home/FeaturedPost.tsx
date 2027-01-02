@@ -27,7 +27,7 @@ export default function FeaturedPost() {
 
             return (
                 <Section aria-label="Último post">
-                <SectionLabel>Última post</SectionLabel>
+                <SectionLabel>Última atualização</SectionLabel>
 
                 <CardLink href={`/blog/${post.path}`} $background={bgUrl}>
                 <Meta>
