@@ -47,18 +47,4 @@ export const fetchPosts = (): Post[] => {
     return slugs.map(mapSlugsIntoPosts).filter(filterByPublishStatus).sort(sortPostsByLastModifiedDate);
 };
 
-export const fetchFeaturedPost = (): Post | null => {
-    if (!fs.existsSync(POSTS_DIR)) {
-        return null;
-    }
-
-    const filterByExtension = (filename: string) => filename.endsWith('.mdx');
-
-    const slug: string = fs.readdirSync(POSTS_DIR).filter(filterByExtension)[0];
-
-    if (!slug) {
-        return null;
-    }
-
-    return fetchPost(slug);
-};
+export const fetchFeaturedPost = (): Post | null => fetchPosts()[0];
